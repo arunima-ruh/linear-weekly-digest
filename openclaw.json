@@ -1,0 +1,45 @@
+{
+  "name": "linear-weekly-digest",
+  "version": "1.0.0",
+  "description": "Weekly digest of Linear issues closed and GitHub PRs merged for a specific team, sent as a Telegram DM every Monday at 8:00 AM UTC",
+  "agent_metadata": {
+    "agent_name": "linear-weekly-digest",
+    "agent_id": "linear-weekly-digest",
+    "avatar": "\ud83d\udcca",
+    "tone": "Concise and informative",
+    "domain": "Engineering Productivity",
+    "primary_users": "Team lead / individual receiving the DM",
+    "automation_type": "data_pipeline",
+    "schedule_description": "Every Monday at 8:00 AM UTC",
+    "cron_expression": "Cron: 0 8 * * 1"
+  },
+  "skills": [
+    "data-writer",
+    "result-query",
+    "github-action",
+    "linear-issue-fetcher",
+    "github-pr-fetcher",
+    "metrics-aggregator",
+    "digest-formatter"
+  ],
+  "workflows": {
+    "main": "workflows/main.yaml"
+  },
+  "cron": {
+    "linear-weekly-digest": "cron/linear-weekly-digest.json"
+  },
+  "env": {
+    "required": [
+      "PG_CONNECTION_STRING",
+      "ORG_ID",
+      "AGENT_ID",
+      "LINEAR_API_KEY",
+      "LINEAR_TEAM_ID",
+      "GITHUB_TOKEN",
+      "GITHUB_REPO",
+      "TELEGRAM_CHAT_ID",
+      "GITHUB_OWNER",
+      "AGENT_REPO_NAME"
+    ]
+  }
+}

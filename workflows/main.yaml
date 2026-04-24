@@ -1,0 +1,26 @@
+version: 1
+name: linear-weekly-digest
+steps:
+  - id: data-writer
+    type: skill
+    skill: data-writer
+  - id: linear-issue-fetcher
+    type: skill
+    skill: linear-issue-fetcher
+    depends_on: [data-writer]
+  - id: github-pr-fetcher
+    type: skill
+    skill: github-pr-fetcher
+    depends_on: [data-writer]
+  - id: metrics-aggregator
+    type: skill
+    skill: metrics-aggregator
+    depends_on: [linear-issue-fetcher, github-pr-fetcher]
+  - id: digest-formatter
+    type: skill
+    skill: digest-formatter
+    depends_on: [metrics-aggregator]
+  - id: telegram-delivery
+    type: native-tool
+    tool: message
+    depends_on: [digest-formatter]

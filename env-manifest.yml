@@ -1,0 +1,43 @@
+infrastructure:
+  - key: PG_CONNECTION_STRING
+    label: Pg Connection String
+    required: true
+    secret: true
+  - key: ORG_ID
+    label: Org Id
+    required: true
+    secret: false
+  - key: AGENT_ID
+    label: Agent Id
+    required: true
+    secret: false
+connector:
+  - key: LINEAR_API_KEY
+    label: Linear Api Key
+    required: true
+    secret: true
+  - key: LINEAR_TEAM_ID
+    label: Linear Team Id
+    required: true
+    secret: false
+  - key: GITHUB_TOKEN
+    label: Github Token
+    required: true
+    secret: true
+  - key: GITHUB_REPO
+    label: Github Repo
+    required: true
+    secret: false
+  - key: GITHUB_OWNER
+    label: Github Owner
+    required: true
+    secret: false
+  - key: AGENT_REPO_NAME
+    label: Agent Repo Name
+    required: true
+    secret: false
+channel:
+  - key: TELEGRAM_CHAT_ID
+    label: Telegram Chat Id
+    required: true
+    secret: false

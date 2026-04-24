@@ -1,0 +1,16 @@
+{
+  "name": "linear-weekly-digest",
+  "enabled": true,
+  "schedule": {
+    "kind": "cron",
+    "expr": "Cron: 0 8 * * 1",
+    "tz": "UTC"
+  },
+  "sessionTarget": "isolated",
+  "wakeMode": "now",
+  "payload": {
+    "kind": "agentTurn",
+    "message": "Run the linear-weekly-digest workflow",
+    "timeoutSeconds": 600
+  }
+}

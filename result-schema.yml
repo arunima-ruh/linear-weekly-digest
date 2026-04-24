@@ -1,0 +1,102 @@
+version: "1.0"
+agent_id: "linear-weekly-digest"
+
+tables:
+  result_weekly_metrics:
+    description: "Weekly snapshot of Linear issues closed and GitHub PRs merged per team"
+    writable: true
+    write_mode: upsert
+    columns:
+      id:
+        type: uuid
+        primary_key: true
+        auto_generate: true
+      run_id:
+        type: uuid
+        required: true
+        description: "Reference to the agent run"
+      week_key:
+        type: string
+        required: true
+        max_length: 10
+        description: "ISO week identifier e.g. 2026-W17"
+      team_id:
+        type: string
+        required: true
+        max_length: 64
+        description: "Linear team ID"
+      team_name:
+        type: string
+        required: true
+        max_length: 128
+        description: "Human-readable team name"
+      issues_closed:
+        type: integer
+        required: true
+        description: "Number of Linear issues closed during the week"
+      prs_merged:
+        type: integer
+        required: true
+        description: "Number of GitHub PRs merged during the week"
+      period_start:
+        type: datetime
+        required: true
+        description: "Start of the reporting week (Monday 00:00 UTC)"
+      period_end:
+        type: datetime
+        required: true
+        description: "End of the reporting week (Sunday 23:59 UTC)"
+      computed_at:
+        type: datetime
+        required: false
+        auto_generate: true
+    conflict_columns:
+      - week_key
+      - team_id
+    indexes:
+      - columns: [week_key, team_id]
+        name: idx_result_weekly_metrics_week_key_team_id
+  result_digest_reports:
+    description: "Historical archive of each weekly digest message sent to Telegram"
+    writable: true
+    write_mode: upsert
+    columns:
+      id:
+        type: uuid
+        primary_key: true
+        auto_generate: true
+      run_id:
+        type: uuid
+        required: true
+        description: "Reference to the agent run"
+      report_key:
+        type: string
+        required: true
+        max_length: 32
+        description: "Unique key e.g. 2026-W17-weekly"
+      week_key:
+        type: string
+        required: true
+        max_length: 10
+        description: "ISO week this report covers"
+      content:
+        type: text
+        required: true
+        description: "Full digest message text as sent to Telegram"
+      data_json:
+        type: jsonb
+        required: false
+        description: "Raw structured metrics snapshot used to generate this report"
+      delivered_at:
+        type: datetime
+        required: true
+        description: "Timestamp when the Telegram message was sent"
+      computed_at:
+        type: datetime
+        required: false
+        auto_generate: true
+    conflict_columns:
+      - report_key
+    indexes:
+      - columns: [report_key]
+        name: idx_result_digest_reports_report_key
